@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Генеалогическое древо - Семейные Воспоминания</title>
+    <link rel="stylesheet" href="css/family-tree-styles.css">
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>🌳 Семейное древо</h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">← Назад к воспоминаниям</a>
+                <a href="#" class="nav-link" id="export-tree-btn">📄 Экспорт</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-container">
+        <div class="container">
+            <!-- Панель управления -->
+            <div class="control-panel">
+                <div class="panel-left">
+                    <button class="btn-primary" id="add-member-btn">
+                        + Добавить члена семьи
+                    </button>
+                    <button class="btn-secondary" id="zoom-in-btn">🔍+</button>
+                    <button class="btn-secondary" id="zoom-out-btn">🔍−</button>
+                    <button class="btn-secondary" id="reset-zoom-btn">⟲</button>
+                </div>
+                <div class="panel-right">
+                    <select id="tree-view-select">
+                        <option value="vertical">Вертикальное древо</option>
+                        <option value="horizontal">Горизонтальное древо</option>
+                        <option value="radial">Круговое древо</option>
+                    </select>
+                    <button class="btn-secondary" id="toggle-sidebar-btn">
+                        👥 Список членов
+                    </button>
+                </div>
+            </div>
+
+            <!-- Основная область -->
+            <div class="content-wrapper">
+                <!-- Генеалогическое древо -->
+                <div class="tree-container" id="tree-container">
+                    <svg id="family-tree-svg" width="100%" height="800"></svg>
+                </div>
+
+                <!-- Боковая панель со списком -->
+                <aside class="members-sidebar" id="members-sidebar">
+                    <div class="sidebar-header">
+                        <h3>Члены семьи</h3>
+                        <button class="close-btn" id="close-sidebar-btn">×</button>
+                    </div>
+                    
+                    <div class="search-members">
+                        <input type="text" placeholder="Поиск..." id="search-members-input">
+                    </div>
+
+                    <div class="members-list" id="members-list">
+                        <!-- Будет заполнено JS -->
+                    </div>
+
+                    <div class="sidebar-stats">
+                        <h4>Статистика</h4>
+                        <p>Всего членов: <strong id="total-members-count">0</strong></p>
+                        <p>Поколений: <strong id="generations-count">0</strong></p>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Легенда -->
+            <div class="tree-legend">
+                <h4>Легенда:</h4>
+                <div class="legend-items">
+                    <div class="legend-item">
+                        <div class="legend-color male"></div>
+                        <span>Мужчины</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color female"></div>
+                        <span>Женщины</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color root"></div>
+                        <span>Вы</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Модальное окно: Добавить члена семьи -->
+    <div id="add-member-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2>Добавить члена семьи</h2>
+            
+            <form id="add-member-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="member-name">Имя и Фамилия *</label>
+                        <input type="text" id="member-name" required placeholder="Например: Иван Петров">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="member-gender">Пол *</label>
+                        <select id="member-gender" required>
+                            <option value="">Выберите...</option>
+                            <option value="male">Мужской</option>
+                            <option value="female">Женский</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="member-relation">Родство *</label>
+                        <select id="member-relation" required>
+                            <option value="">Выберите...</option>
+                            <optgroup label="Родители">
+                                <option value="father">Отец</option>
+                                <option value="mother">Мать</option>
+                            </optgroup>
+                            <optgroup label="Бабушки и дедушки">
+                                <option value="grandfather">Дедушка</option>
+                                <option value="grandmother">Бабушка</option>
+                            </optgroup>
+                            <optgroup label="Дети">
+                                <option value="son">Сын</option>
+                                <option value="daughter">Дочь</option>
+                            </optgroup>
+                            <optgroup label="Внуки">
+                                <option value="grandson">Внук</option>
+                                <option value="granddaughter">Внучка</option>
+                            </optgroup>
+                            <optgroup label="Братья и сестры">
+                                <option value="brother">Брат</option>
+                                <option value="sister">Сестра</option>
+                            </optgroup>
+                            <optgroup label="Супруги">
+                                <option value="spouse">Супруг(а)</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="member-parent">Родитель (если есть)</label>
+                        <select id="member-parent">
+                            <option value="">Не указан</option>
+                            <!-- Будет заполнено динамически -->
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="member-birthdate">Дата рождения</label>
+                        <input type="date" id="member-birthdate">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="member-deathdate">Дата смерти (если применимо)</label>
+                        <input type="date" id="member-deathdate">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="member-birthplace">Место рождения</label>
+                    <input type="text" id="member-birthplace" placeholder="Город, страна">
+                </div>
+
+                <div class="form-group">
+                    <label for="member-bio">Биография / Заметки</label>
+                    <textarea id="member-bio" rows="4" placeholder="Расскажите о человеке..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="member-photo">Фотография</label>
+                    <input type="file" id="member-photo" accept="image/*">
+                    <div id="photo-preview-member" class="photo-preview-single"></div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Добавить</button>
+                    <button type="button" class="btn-secondary modal-close">Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модальное окно: Просмотр члена семьи -->
+    <div id="view-member-modal" class="modal">
+        <div class="modal-content large">
+            <span class="modal-close">&times;</span>
+            <div id="member-details">
+                <!-- Будет заполнено JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Уведомления -->
+    <div id="notifications" class="notifications"></div>
+
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="js/family-tree.js"></script>
+</body>
+</html>

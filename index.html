@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Семейные Воспоминания</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>📖 Семейные Воспоминания</h1>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="nav-link active" data-page="timeline">Лента</a>
+                <a href="#" class="nav-link" data-page="add">Добавить</a>
+                <a href="#" class="nav-link" data-page="family">Семья</a>
+                <a href="#" class="nav-link" data-page="profile">Профиль</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Главный контейнер -->
+    <main class="main-container">
+        <!-- Страница: Лента воспоминаний -->
+        <section id="timeline-page" class="page active">
+            <div class="container">
+                <div class="page-header">
+                    <h2>Лента воспоминаний</h2>
+                    <div class="search-box">
+                        <input type="text" id="search-input" placeholder="Поиск по воспоминаниям...">
+                        <button id="search-btn">🔍</button>
+                    </div>
+                </div>
+                
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">Все</button>
+                    <button class="filter-btn" data-filter="family">Семья</button>
+                    <button class="filter-btn" data-filter="travel">Путешествия</button>
+                    <button class="filter-btn" data-filter="celebration">Праздники</button>
+                </div>
+
+                <div id="memories-grid" class="memories-grid">
+                    <!-- Воспоминания будут загружаться здесь -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Страница: Добавить воспоминание -->
+        <section id="add-page" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h2>Создать воспоминание</h2>
+                </div>
+
+                <form id="memory-form" class="memory-form">
+                    <div class="form-group">
+                        <label for="memory-title">Заголовок</label>
+                        <input type="text" id="memory-title" required placeholder="Например: Летний отпуск 2024">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="memory-date">Дата</label>
+                        <input type="date" id="memory-date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="memory-location">Место</label>
+                        <input type="text" id="memory-location" placeholder="Город, страна">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="memory-category">Категория</label>
+                        <select id="memory-category">
+                            <option value="family">Семья</option>
+                            <option value="travel">Путешествия</option>
+                            <option value="celebration">Праздники</option>
+                            <option value="achievement">Достижения</option>
+                            <option value="other">Другое</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="memory-description">Описание</label>
+                        <textarea id="memory-description" rows="6" placeholder="Расскажите свою историю..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="memory-photos">Фотографии</label>
+                        <div class="file-upload">
+                            <input type="file" id="memory-photos" multiple accept="image/*">
+                            <label for="memory-photos" class="file-label">
+                                📷 Выбрать фото
+                            </label>
+                        </div>
+                        <div id="photo-preview" class="photo-preview"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="memory-tags">Теги (через запятую)</label>
+                        <input type="text" id="memory-tags" placeholder="семья, лето, пляж">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Сохранить воспоминание</button>
+                        <button type="button" class="btn btn-secondary" id="clear-form">Очистить</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Страница: Семейное древо -->
+        <section id="family-page" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h2>Семейное древо</h2>
+                    <button class="btn btn-primary" id="add-member-btn">+ Добавить члена семьи</button>
+                </div>
+
+                <div id="family-tree" class="family-tree">
+                    <!-- Древо будет здесь -->
+                </div>
+
+                <div class="family-members">
+                    <h3>Члены семьи</h3>
+                    <div id="members-list" class="members-list">
+                        <!-- Список членов семьи -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Страница: Профиль -->
+        <section id="profile-page" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h2>Мой профиль</h2>
+                </div>
+
+                <div class="profile-content">
+                    <div class="profile-card">
+                        <div class="profile-avatar">
+                            <img src="https://via.placeholder.com/150" alt="Avatar" id="profile-avatar">
+                        </div>
+                        <h3 id="profile-name">Пользователь</h3>
+                        <p id="profile-email">user@example.com</p>
+                    </div>
+
+                    <div class="profile-stats">
+                        <div class="stat-card">
+                            <h4 id="total-memories">0</h4>
+                            <p>Воспоминаний</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4 id="total-photos">0</h4>
+                            <p>Фотографий</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4 id="family-members-count">0</h4>
+                            <p>Членов семьи</p>
+                        </div>
+                    </div>
+
+                    <div class="profile-actions">
+                        <button class="btn btn-primary" id="export-pdf">📄 Экспорт в PDF</button>
+                        <button class="btn btn-secondary" id="export-video">🎬 Создать видео</button>
+                        <button class="btn btn-secondary" id="settings-btn">⚙️ Настройки</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Модальное окно для просмотра воспоминания -->
+    <div id="memory-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div id="modal-body">
+                <!-- Контент воспоминания -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Уведомления -->
+    <div id="notifications" class="notifications"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
